@@ -69,10 +69,11 @@ export function Experience() {
       <div className="wrap">
         <div className="exp-top"><Title>Where I’ve worked</Title><button type="button" className="btn pale" onClick={() => open(['cv-page'], 0, cvFile)}>See the full CV</button></div>
         <ol className="roles">
-          {roles.map((r) => (
-            <li key={r.org}><Reveal>
-              <div><h3>{r.org}</h3><p className="meta">{r.kind}</p>{r.dates && <time>{r.dates}</time>}</div>
-              <div><p className="line">{r.line}</p><Pills items={r.did} /></div>
+          {roles.map((r, i) => (
+            <li key={r.org}><Reveal delay={i * 0.08}>
+              <p className="when">{r.meta.map((m) => <span key={m}>{m}</span>)}</p>
+              <div><h3>{r.org}</h3><p>{r.role}</p></div>
+              <ul>{r.did.map((d) => <li key={d}>{d}</li>)}</ul>
             </Reveal></li>
           ))}
         </ol>

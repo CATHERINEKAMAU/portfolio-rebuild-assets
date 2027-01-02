@@ -3,7 +3,7 @@ import { MotionConfig } from 'framer-motion'
 import { LightboxProvider } from './components/Media'
 import { Nav } from './components/Nav'
 import { Article } from './sections/Article'
-import { Contact } from './sections/Contact'
+import { Contact, Footer } from './sections/Contact'
 import { About, Experience, Process } from './sections/Profile'
 import { Hero } from './sections/Hero'
 import { Showcase } from './sections/Showcase'
@@ -23,9 +23,9 @@ export function App() {
         <Nav />
         <main>
           <Hero /><WorkIntro /><Maestroville /><CourtCrystals /><Solform /><Showcase />
-          <Process /><About /><Experience />
+          <Process /><About /><Experience /><Contact />
         </main>
-        <Contact />
+        <Footer />
         <Article />
       </LightboxProvider>
     </MotionConfig>

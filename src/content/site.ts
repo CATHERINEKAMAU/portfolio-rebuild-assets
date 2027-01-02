@@ -54,17 +54,11 @@ export const tools = [
     { name: 'Microsoft Excel', logo: 'microsoft-excel' }, { name: 'Google Sheets', logo: 'google-sheets' } ] },
 ]
 
-/* Shortened from the CV, which carries the full list. It gives no dates for The Court Crystals, so none are shown. */
+/* Shortened from the CV, which visitors can open for the full list. It gives no dates for The Court Crystals, so none are shown. */
 export const roles = [
-  { org: 'Maestroville Estates', dates: 'Mar 2025 – Nov 2026', kind: 'Real estate, Vision One Group',
-    line: 'Audited the social media, set the content strategy and made the posts.',
-    did: ['Social media audit', 'Content strategy', 'Property graphics', 'Article writing'] },
-  { org: 'Bluecover Insurance Brokers', dates: 'Mar 2025 – Nov 2026', kind: 'Insurance, Vision One Group',
-    line: 'Made the social content and wrote a digital strategy guide that compared the brokerage with a competitor.',
-    did: ['Social content', 'Strategy guide', 'Presentation notes', 'Website project'] },
-  { org: 'The Court Crystals', dates: null, kind: 'Netball club, Nairobi',
-    line: 'Run the club’s social media and design its posts.',
-    did: ['Match-day graphics', 'Club identity', 'Audience enquiries', 'Partners and vendors'] },
+  { org: 'Maestroville Estates', meta: ['Mar 2025 – Nov 2026', 'Real estate', 'Vision One Group'], role: 'Social media and content strategy', did: ['30-day audit and strategy', 'Property graphics and video', 'Buyer education'] },
+  { org: 'Bluecover Insurance Brokers', meta: ['Mar 2025 – Nov 2026', 'Insurance', 'Vision One Group'], role: 'Social media and digital communication', did: ['Social media content', 'Competitor strategy guide', 'Presentation speaker notes'] },
+  { org: 'The Court Crystals', meta: ['Netball club', 'Nairobi'], role: 'Social media and graphic design', did: ['Match-day graphics', 'Club visual identity', 'Partners and enquiries'] },
 ]
 
 export const cvFile = './docs/Catherine-Kamau-CV.pdf'

@@ -42,24 +42,24 @@ export function Maestroville() {
             <Reveal className="mv-logo"><Img id="maestro-logo" sizes="170px" /></Reveal>
             <Title>Maestroville Estates</Title>
             <Reveal>
-              <p className="lead">Selling land to people who are right to be careful.</p>
-              <p>Maestroville sells homes and land in Kenya. For most buyers it’s the biggest payment they will ever make, and they’ve heard the stories about bad title deeds. A feed of “for sale” posts doesn’t settle those nerves, so I planned one that teaches as well as sells.</p>
+              <p className="lead">Content that helps people buy property with confidence.</p>
+              <p>Maestroville is a Nairobi company selling homes and land. Property is a large purchase, and buyers worry about title deeds and hidden costs. I built the content plan around that, balancing sale posts with clear information for first-time buyers.</p>
             </Reveal>
           </div>
           <Reveal>
             <ol className="steps">
-              <li><b>Look first</b>A 30-day social media audit covering Instagram and Facebook.</li>
-              <li><b>Set the balance</b>A content strategy that mixes promotion with buyer education.</li>
-              <li><b>Make it</b>Property graphics, video and writing that fit the company’s brand.</li>
-              <li><b>Take it further</b>A magazine-style property portfolio and a requirements document for the website redesign.</li>
+              <li><b>Audit</b>A 30-day social media audit covering Instagram and Facebook.</li>
+              <li><b>Strategy</b>A content strategy that mixes promotion with buyer education.</li>
+              <li><b>Production</b>Property graphics, video and writing that fit the company’s brand.</li>
+              <li><b>Beyond social</b>A magazine-style property portfolio and a requirements document for the website redesign.</li>
             </ol>
           </Reveal>
         </div>
         <Reveal className="lanes">
-          <div className="lane l3"><h3>Teach</h3><p>Answer the questions buyers are shy to ask: titles, hidden costs, when to slow down. Useful whether or not they buy.</p>
+          <div className="lane l3"><h3>Teach</h3><p>Tips, a checklist and an article on titles, costs and the questions to ask before paying.</p>
             <div><Mv id="maestro-tip" /><Mv id="maestro-checklist" /><a className="article-card" href="#article"><small>Article</small><b>Home is not just a place</b><span>Read it <Arrow /></span></a></div></div>
           <div className="lane l1"><h3>Sell</h3><p>Price, features and a phone number, readable at a glance.</p><div><Mv id="maestro-sale" /></div></div>
-          <div className="lane l2"><h3>Join in</h3><p>Show up on the days people are already celebrating, with home as the link.</p><div><Mv id="maestro-valentines" /><Mv id="maestro-madaraka" /></div></div>
+          <div className="lane l2"><h3>Celebrate</h3><p>Seasonal posts that link the day back to the idea of home.</p><div><Mv id="maestro-valentines" /><Mv id="maestro-madaraka" /></div></div>
         </Reveal>
       </div>
     </section>
@@ -88,9 +88,10 @@ export function CourtCrystals() {
           <div className="story-text">
             <Title>The Court Crystals</Title>
             <Reveal>
-              <p className="lead">I don’t just post about this team. I play for it.</p>
-              <p>The Court Crystals are a netball club in Nairobi, and I’m a player and former captain. That decides how I run the page: real players on the match-day posts, jokes netballers will get, and the same blues and crest so you can tell a post is ours.</p>
-              <p>The team finished as second runners-up in the 2025–2026 Vijana Netball League.</p>
+              <p className="lead">Building a clear, consistent presence for a Nairobi netball club.</p>
+              <p>The Court Crystals are a community netball club. I manage the club’s social media and design, and as a player and former captain I know the team and its supporters well.</p>
+              <p>The page has three aims: keep supporters informed on match days, attract new players and show who the team is. The club’s blues and crest tie the posts together.</p>
+              <p>The club finished as second runners-up in the 2025–2026 Vijana Netball League.</p>
             </Reveal>
           </div>
           <Reveal className="phones">
@@ -102,11 +103,11 @@ export function CourtCrystals() {
           </Reveal>
         </div>
         <div className="cc-decks">
-          <div><h3>Start a conversation</h3><p>A netball take on “put a finger down”. Each slide is a habit players will own up to, and the last one asks for their score in the comments.</p>
+          <div><h3>Engagement</h3><p>An interactive carousel based on situations players recognise. The last slide asks for a score, which gives people a reason to comment.</p>
             <PolaroidDeck label="Put a finger down carousel, netball edition" ids={['cc-finger-0', 'cc-finger-1', 'cc-finger-2', 'cc-finger-3', 'cc-finger-4', 'cc-finger-5', 'cc-finger-6']} /></div>
-          <div><h3>Find new players</h3><p>Tell people not to swipe and they will. Three slides of teasing, then the team photo, then the invitation to join.</p>
+          <div><h3>Recruitment</h3><p>A curiosity-led carousel. Three short slides hold attention, then the team photo leads into the invitation to join.</p>
             <PolaroidDeck label="Don’t swipe recruitment carousel" ids={['cc-swipe-1', 'cc-swipe-2', 'cc-swipe-3', 'cc-swipe-4', 'cc-swipe-5']} every={2200} /></div>
-          <div><h3>Keep the club close</h3><p>Between matches the page introduces the team, shares photos and marks the holidays, so it stays alive when the league stops.</p>
+          <div><h3>Community</h3><p>A team introduction video, photo features and seasonal greetings keep the page active between matches.</p>
             <div className="cc-more">
               <video controls preload="none" playsInline poster="./media/cc-video-poster.webp" width="848" height="478" aria-label="Meet the Court Crystals team video"><source src="./media/cc-meet-the-team.mp4" type="video/mp4" /></video>
               <div className="quad">{(['cc-culture', 'cc-christmas', 'cc-santa', 'cc-seasons'] as const).map((id) => <Piece key={id} id={id} set={cc} sizes="200px" />)}</div>

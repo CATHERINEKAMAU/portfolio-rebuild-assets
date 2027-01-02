@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Title } from '../components/Bits'
-import { contact, formEndpoint } from '../content/site'
+import { Arrow, Title } from '../components/Bits'
+import { contact, cvFile, formEndpoint, sections } from '../content/site'
 
 const topics = ['Social media', 'Graphic design', 'Branding', 'Writing', 'A job', 'Something else']
 type Errors = { name?: string; message?: string; email?: string }
@@ -51,15 +51,16 @@ function ContactForm() {
 
   return (
     <form ref={form} className="form" onSubmit={submit} noValidate>
-      <div className="say"><label htmlFor="f-name">Hi Catherine, my name is</label><input {...field('name')} autoComplete="name" placeholder="your name" />{err('name')}</div>
-      <fieldset className="say"><legend>and I’d like to talk about</legend>
+      <p className="wide hi">Hi Catherine,</p>
+      <div><label className="field" htmlFor="f-name">My name is</label><input {...field('name')} autoComplete="name" />{err('name')}</div>
+      <div><label className="field" htmlFor="f-email">You can reply to me at</label><input {...field('email')} type="email" autoComplete="email" />{err('email')}</div>
+      <fieldset className="wide"><legend>I’d like to talk about</legend>
         <div className="chips">{topics.map((t, i) => <label key={t}><input type="radio" name="topic" value={t} defaultChecked={!i} /><span>{t}</span></label>)}</div>
       </fieldset>
-      <div className="say"><label htmlFor="f-message">Here’s what I have in mind:</label><textarea {...field('message')} rows={3} placeholder="a sentence or two is plenty" />{err('message')}</div>
-      <div className="say"><label htmlFor="f-email">You can write back to me at</label><input {...field('email')} type="email" autoComplete="email" placeholder="you@email.com" />{err('email')}</div>
+      <div className="wide"><label className="field" htmlFor="f-message">Here’s what I have in mind</label><textarea {...field('message')} rows={4} />{err('message')}</div>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <div className="form-end">
-        <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : formEndpoint ? 'Send message' : 'Write the email'}</button>
+      <div className="wide form-end">
+        <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : formEndpoint ? 'Send message' : 'Continue in email'}{state !== 'sending' && <Arrow />}</button>
         <p role="status">
           {state === 'idle' && !formEndpoint && 'This opens your email app with the message filled in.'}
           {state === 'sent' && 'Thank you, your message has been sent.'}
@@ -77,24 +78,41 @@ export function Contact() {
     try { await navigator.clipboard.writeText(contact.email); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* the address is visible as text */ }
   }
   return (
-    <footer id="contact" data-nav="contact" className="contact">
+    <section id="contact" data-nav="contact" className="contact">
       <div className="wrap">
-        <div className="contact-card">
-          <div className="contact-side glow">
-            <div>
-              <Title end="?">Have a project in mind</Title>
-              <p>Tell me what you’re working on, even if it’s only half an idea.</p>
-            </div>
-            <ul>
-              <li><a className="btn in-btn" href={contact.linkedin.url} target="_blank" rel="noreferrer"><img src="./logos/linkedin.svg" alt="" width="24" height="24" />Connect on LinkedIn</a></li>
-              {contact.instagram && <li><a href={contact.instagram.url} target="_blank" rel="noreferrer">{contact.instagram.label}</a></li>}
-              <li><a href={`mailto:${contact.email}`}>{contact.email}</a> <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button></li>
-              <li>{contact.location}</li>
-            </ul>
+        <div className="letter">
+          <div className="letter-side">
+            <Title end="?">Have a project in mind</Title>
+            <p>Tell me about the brand, the idea or the role. A few lines is enough to start.</p>
+            <a className="btn pale" href={contact.linkedin.url} target="_blank" rel="noreferrer"><img src="./logos/linkedin.svg" alt="" width="22" height="22" />Connect on LinkedIn</a>
+            <p className="mail"><a href={`mailto:${contact.email}`}>{contact.email}</a><button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button></p>
+            {contact.instagram && <p><a href={contact.instagram.url} target="_blank" rel="noreferrer">{contact.instagram.label}</a></p>}
+            <p>{contact.location}</p>
           </div>
           <ContactForm />
         </div>
-        <div className="sign"><b>Catherine Kamau</b><span>Social media, digital marketing, graphic design</span><span>© 2027 Catherine Kamau. All rights reserved.</span></div>
+      </div>
+    </section>
+  )
+}
+
+/* Shapes from the ID-card poster. Each tile makes quarter turns on its own clock, and when pointed at. */
+const B = '#702B46', R = '#E9A0B5', O = '#F07855', P = '#F8DDE3', I = '#FAF7F3'
+const quarter = 'M0 0A100 100 0 0 1 100 100H0z', leaf = 'M0 0H50A50 50 0 0 1 100 50V100H50A50 50 0 0 1 0 50z', half = 'M0 50A50 50 0 0 1 100 50z', petals = 'M0 0A50 50 0 0 0 50 50A50 50 0 0 0 0 100zM100 0A50 50 0 0 1 50 50A50 50 0 0 1 100 100z'
+const ring = 'M50 0A50 50 0 1 1 49.900 0zM50 26A24 24 0 1 0 50.100 26z'
+const tiles: [back: string, front: string, d: string][] = [[R, B, quarter], [B, O, leaf], [O, P, half], [P, B, ring], [B, R, petals], [O, I, quarter], [R, O, leaf], [B, P, half], [I, O, petals], [O, B, ring], [P, R, quarter], [B, O, petals]]
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <div className="tiles" aria-hidden="true">{tiles.map(([b, f, d], i) => <span key={i} style={{ background: b }}><svg viewBox="0 0 100 100" style={{ animationDelay: `${-((i * 5) % 12) * 1.5}s` }}><path d={d} fill={f} fillRule="evenodd" /></svg></span>)}</div>
+      <p className="foot-name">Catherine Kamau</p>
+      <div className="wrap">
+        <div className="foot-row">
+          <nav aria-label="Footer">{sections.slice(1).map((s) => <a key={s.id} href={`#${s.id}`}>{s.label}</a>)}</nav>
+          <div className="foot-links"><a href={contact.linkedin.url} target="_blank" rel="noreferrer">LinkedIn</a><a href={`mailto:${contact.email}`}>Email</a><a href={cvFile} download>CV</a><a className="up" href="#home">Back to top <Arrow /></a></div>
+        </div>
+        <p className="copy">© 2027 Catherine Kamau. Nairobi, Kenya.</p>
       </div>
     </footer>
   )
