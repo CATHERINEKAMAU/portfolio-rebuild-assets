@@ -1,0 +1,214 @@
+{
+  "maestro-logo": {
+    "w": 720,
+    "h": 468
+  },
+  "maestro-sale": {
+    "w": 1080,
+    "h": 1080
+  },
+  "maestro-tip": {
+    "w": 1080,
+    "h": 1080
+  },
+  "maestro-madaraka": {
+    "w": 1080,
+    "h": 1080
+  },
+  "maestro-valentines": {
+    "w": 1080,
+    "h": 1080
+  },
+  "maestro-checklist": {
+    "w": 1080,
+    "h": 1380
+  },
+  "cc-logo": {
+    "w": 1024,
+    "h": 1024
+  },
+  "cc-gameday": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-gameday2": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-santa": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-christmas": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-seasons": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-culture": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-unstoppable": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-swipe-1": {
+    "w": 1080,
+    "h": 1350
+  },
+  "cc-swipe-2": {
+    "w": 1080,
+    "h": 1350
+  },
+  "cc-swipe-3": {
+    "w": 1080,
+    "h": 1350
+  },
+  "cc-swipe-4": {
+    "w": 1080,
+    "h": 1350
+  },
+  "cc-swipe-5": {
+    "w": 1080,
+    "h": 1350
+  },
+  "cc-finger-0": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-finger-1": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-finger-2": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-finger-3": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-finger-4": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-finger-5": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cc-finger-6": {
+    "w": 1080,
+    "h": 1080
+  },
+  "sol-identity": {
+    "w": 1536,
+    "h": 1024
+  },
+  "sol-styleboard": {
+    "w": 1536,
+    "h": 1024
+  },
+  "sol-palette": {
+    "w": 1024,
+    "h": 1536
+  },
+  "sol-calendar": {
+    "w": 1536,
+    "h": 1024
+  },
+  "sol-planner": {
+    "w": 1672,
+    "h": 941
+  },
+  "sol-community": {
+    "w": 1024,
+    "h": 1536
+  },
+  "sol-mens": {
+    "w": 1121,
+    "h": 1402
+  },
+  "sol-unisex": {
+    "w": 1121,
+    "h": 1402
+  },
+  "sol-showup": {
+    "w": 800,
+    "h": 1120
+  },
+  "sol-checklist": {
+    "w": 474,
+    "h": 1600
+  },
+  "gs-iconic": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-urban": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-jermaine": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-vogue": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-weeknd": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-cole": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-empower": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-headphones": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-ikigai": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-joyride": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-nike": {
+    "w": 1080,
+    "h": 1080
+  },
+  "gs-spidey": {
+    "w": 1080,
+    "h": 1080
+  },
+  "cert-inbound": {
+    "w": 1140,
+    "h": 880
+  },
+  "cert-content": {
+    "w": 1140,
+    "h": 880
+  },
+  "maestro-article-1": {
+    "w": 1105,
+    "h": 1430
+  },
+  "maestro-article-2": {
+    "w": 1105,
+    "h": 1430
+  },
+  "maestro-article-3": {
+    "w": 1105,
+    "h": 1430
+  }
+}
