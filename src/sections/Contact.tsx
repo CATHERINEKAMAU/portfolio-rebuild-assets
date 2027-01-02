@@ -1,11 +1,21 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { Arrow, Reveal } from '../components/Bits'
+import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { Arrow } from '../components/Bits'
+import { Img } from '../components/Media'
+import type { MediaId } from '../content/media'
 import { contact, cvFile, formEndpoint } from '../content/site'
 
-const topics = ['Social media', 'Graphic design', 'Branding', 'Writing', 'A job', 'Something else']
+/** Each topic, with what the avatar says when it is picked. */
+const topics: [name: string, reply: string][] = [
+  ['Social media', 'Lovely! Which platforms are you on, and who do you want to reach?'],
+  ['Graphic design', 'Yes please! What is it for, and where will people see it?'],
+  ['Branding', 'My favourite! Tell me what the brand stands for.'],
+  ['Writing', 'Happy to! Who is reading, and what should they remember?'],
+  ['A job', 'Thank you! Tell me about the role and the team.'],
+  ['Something else', 'I’m curious! Tell me everything.'],
+]
 type Errors = { name?: string; message?: string; email?: string }
 
-function ContactForm() {
+function ContactForm({ say }: { say: (text: string) => void }) {
   const form = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Errors>({})
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'opened' | 'failed'>('idle')
@@ -14,7 +24,7 @@ function ContactForm() {
   const read = () => {
     const d = new FormData(form.current!)
     const get = (k: string) => String(d.get(k) ?? '').trim()
-    return { name: get('name'), email: get('email'), topic: get('topic'), message: get('message'), trap: get('website') }
+    return { name: get('name'), email: get('email'), topic: get('topic') || 'Hello', message: get('message'), trap: get('website') }
   }
   const text = () => { const v = read(); return `${v.message}\n\n${v.name}\n${v.email}` }
 
@@ -33,6 +43,7 @@ function ContactForm() {
     if (!formEndpoint) {
       location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text())}`
       setState('opened')
+      say(`Thank you, ${v.name.split(' ')[0]}! I’ll look out for your email.`)
       return
     }
     setState('sending')
@@ -41,6 +52,7 @@ function ContactForm() {
       if (!r.ok) throw new Error(String(r.status))
       form.current!.reset()
       setState('sent')
+      say(`Thank you, ${v.name.split(' ')[0]}! I’ve got your message.`)
     } catch { setState('failed') }
   }
   const copy = async () => {
@@ -51,14 +63,14 @@ function ContactForm() {
 
   return (
     <form ref={form} className="form" onSubmit={submit} noValidate>
-      <div><label className="field" htmlFor="f-name">Name</label><input {...field('name')} autoComplete="name" placeholder="Your full name" />{err('name')}</div>
-      <div><label className="field" htmlFor="f-email">Email</label><input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" />{err('email')}</div>
-      <fieldset className="wide"><legend>What is it about?</legend>
-        <div className="chips">{topics.map((t, i) => <label key={t}><input type="radio" name="topic" value={t} defaultChecked={!i} /><span>{t}</span></label>)}</div>
+      <fieldset><legend>What can I help you with?</legend>
+        <div className="chips">{topics.map(([t, reply]) => <label key={t}><input type="radio" name="topic" value={t} onChange={() => say(reply)} /><span>{t}</span></label>)}</div>
       </fieldset>
-      <div className="wide"><label className="field" htmlFor="f-message">Message</label><textarea {...field('message')} rows={4} />{err('message')}</div>
+      <div className="pair"><div><label className="field" htmlFor="f-name">Name</label><input {...field('name')} autoComplete="name" placeholder="Your full name" />{err('name')}</div>
+      <div><label className="field" htmlFor="f-email">Email</label><input {...field('email')} type="email" autoComplete="email" placeholder="you@example.com" />{err('email')}</div></div>
+      <div><label className="field" htmlFor="f-message">Message</label><textarea {...field('message')} rows={3} placeholder="Tell me a little about it" />{err('message')}</div>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <div className="wide form-end">
+      <div className="form-end">
         <button type="submit" className="btn send" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : formEndpoint ? 'Send message' : 'Continue in email'}{state !== 'sending' && <Arrow />}</button>
         <p role="status">
           {state === 'idle' && !formEndpoint && 'This opens your email app with the message filled in.'}
@@ -71,21 +83,17 @@ function ContactForm() {
   )
 }
 
-const Icon = ({ d }: { d: string }) => <svg className="ico" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
-const mailIcon = 'M3 5.500h18v13H3zM3.500 6l8.500 7 8.500-7', inIcon = 'M3.500 3.500h17v17h-17zM8 10.500V17M8 7.200v.1M12 17v-6.500M12 13.500c0-4 4.500-4 4.500-.5v4', pinIcon = 'M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'
-
 export function Contact() {
+  const [line, setLine] = useState('Hi, I’m Catherine! What are you working on?')
   return (
     <section id="contact" data-nav="contact" className="contact">
-      <div className="talk">
-        <Reveal><h2>Let’s talk about <em>your idea</em></h2></Reveal>
-        <ul>
-          <li><Icon d={mailIcon} /><div><b>Email</b><a href={`mailto:${contact.email}`}>{contact.email}</a></div></li>
-          <li><Icon d={inIcon} /><div><b>LinkedIn</b><a href={contact.linkedin.url} target="_blank" rel="noreferrer">Catherine Kamau</a></div></li>
-          <li><Icon d={pinIcon} /><div><b>Based in</b><span>{contact.location}</span></div></li>
-        </ul>
+      <div className="wrap">
+        <div className="meet">
+          <h2>Let’s talk about your idea<i>.</i></h2>
+          <div className="host"><p className="bubble" key={line} aria-live="polite">{line}</p><Avatar /></div>
+        </div>
+        <ContactForm say={setLine} />
       </div>
-      <ContactForm />
     </section>
   )
 }
@@ -98,7 +106,7 @@ const Avatar = () => (
       <clipPath id="av-shirt"><path d="M92 340c0-54 30-74 62-82h52c32 8 62 28 62 82z" /></clipPath>
       <clipPath id="av-smile"><path d="M155 183q25 9 50 0q-4 25-25 25t-25-25z" /></clipPath>
     </defs>
-    <path d="M30 340V190a150 150 0 0 1 300 0v150z" fill="#F07855" />
+    <circle cx="180" cy="200" r="160" fill="#F07855" />
     <g className="wave">
       <path d="M284 330C306 308 314 276 312 242" fill="none" stroke="#34334F" strokeWidth="38" strokeLinecap="round" />
       <path d="M297 236h30" stroke="#FAF7F3" strokeWidth="9" strokeLinecap="round" />
@@ -128,24 +136,28 @@ const Avatar = () => (
   </svg>
 )
 
-const explore = [['work', 'Selected work'], ['process', 'My process'], ['about', 'About me'], ['experience', 'Experience']]
+const explore = [['work', 'Selected work'], ['process', 'Process'], ['about', 'About'], ['experience', 'Experience']]
+/** Real pieces from the page, tucked into the footer like cards in a pocket. */
+const fan: MediaId[] = ['maestro-tip', 'cc-santa', 'maestro-madaraka', 'cc-gameday2', 'maestro-valentines', 'cc-christmas', 'maestro-checklist']
 
 export function Footer() {
   return (
     <footer className="foot">
-      <div className="foot-main">
-        <div className="foot-me">
-          <p className="foot-name">Catherine Kamau</p>
-          <p>Social media, design and storytelling from Nairobi.</p>
-          <button type="button" className="hire" onClick={() => document.getElementById('f-name')!.focus()}>Work with me<span><Arrow /></span></button>
+      <a className="fan" href="#showcase" aria-label="See the graphic showcase">
+        {fan.map((id, i) => <span key={id} style={{ '--i': i - (fan.length - 1) / 2 } as CSSProperties}><Img id={id} alt="" sizes="170px" /></span>)}
+      </a>
+      <div className="pocket glow">
+        <div className="wrap">
+          <div className="foot-top">
+            <div><p className="foot-line">Got something worth sharing?{' '}<br />Let’s make people stop for it.</p><a className="btn pale" href="#contact">Start a project <Arrow /></a></div>
+            <nav aria-label="Footer">
+              <div>{explore.map(([id, n]) => <a key={id} href={`#${id}`}>{n}</a>)}</div>
+              <div><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={contact.linkedin.url} target="_blank" rel="noreferrer">LinkedIn</a><a href={cvFile} download>Download CV</a><span>{contact.location}</span></div>
+            </nav>
+          </div>
+          <div className="foot-end"><span>© 2027 Catherine Kamau</span><a href="#home">Back to top</a></div>
         </div>
-        <Avatar />
-        <nav aria-label="Footer">
-          <div>{explore.map(([id, n]) => <a key={id} href={`#${id}`}>{n}</a>)}</div>
-          <div><a href={contact.linkedin.url} target="_blank" rel="noreferrer">LinkedIn</a><a href={`mailto:${contact.email}`}>Email</a><a href={cvFile} download>Download CV</a></div>
-        </nav>
       </div>
-      <div className="foot-end"><span>© 2027 Catherine Kamau</span><a href="#home">Back to top</a></div>
     </footer>
   )
 }

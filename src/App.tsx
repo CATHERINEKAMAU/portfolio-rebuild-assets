@@ -23,9 +23,9 @@ export function App() {
         <Nav />
         <main>
           <Hero /><WorkIntro /><Maestroville /><CourtCrystals /><Solform /><Showcase />
-          <Process /><About /><Experience />
+          <Process /><About /><Experience /><Contact />
         </main>
-        <div className="end"><div className="sheet"><Contact /><Footer /></div></div>
+        <Footer />
         <Article />
       </LightboxProvider>
     </MotionConfig>
