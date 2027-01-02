@@ -52,8 +52,8 @@ export function Hero() {
         <div className="hero-text">
           <motion.h1 {...rise(0.25)}>Let’s turn ideas into impact<i>.</i></motion.h1>
           <motion.p className="role" {...rise(0.4)}>Social Media Manager | Creative &amp; Marketing Strategist</motion.p>
-          <motion.p className="hook" {...rise(0.5)}>I help brands find something worth saying, then design it so people stop and look.</motion.p>
-          <motion.p {...rise(0.55)}>I’m Catherine Kamau, a social media manager and designer in Nairobi. Strategy, copy and finished graphics all come from one person, and I’ve done that work in real estate, insurance and sport.</motion.p>
+          <motion.p className="hook" {...rise(0.5)}>Every great piece of content starts with an idea.</motion.p>
+          <motion.p {...rise(0.55)}>I’m Catherine Kamau, a social media manager and designer in Nairobi. I bring those ideas to life through intentional design, creative storytelling and social media strategies that make people stop, look and engage.</motion.p>
           <motion.a className="btn" href="#work" {...rise(0.6)}>Explore my work <Arrow /></motion.a>
           <motion.button type="button" className="btn line" onClick={() => open(['cv-page'], 0, cvFile)} {...rise(0.65)}>View my CV</motion.button>
           <motion.a className="in-link" href={contact.linkedin.url} target="_blank" rel="noreferrer" {...rise(0.7)}><img src="./logos/linkedin.svg" alt="" width="22" height="22" />LinkedIn</motion.a>
