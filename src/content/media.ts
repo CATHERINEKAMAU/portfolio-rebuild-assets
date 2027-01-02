@@ -10,9 +10,6 @@ const text: Record<MediaId, [title: string, alt: string]> = {
   'maestro-madaraka': ['Madaraka Day', 'Madaraka Day post with a woman in beaded jewellery looking over the Nairobi skyline'],
   'maestro-valentines': ['Valentine’s Day', 'Valentine’s post showing a house in an open gift box: Celebrate love with the gift of a dream home'],
   'maestro-checklist': ['First-time buyer checklist', 'Checklist titled 5 Things to Know Before You Buy Property in Kenya'],
-  'maestro-article-1': ['Article, page 1', 'First page of the article Home Is Not Just a Place, by Catherine Kamau'],
-  'maestro-article-2': ['Article, page 2', 'Second page of the property article'],
-  'maestro-article-3': ['Article, page 3', 'Third page of the property article'],
   'cc-logo': ['Club crest', 'The Court Crystals crest: a netball surrounded by crystals on a navy shield'],
   'cc-gameday': ['Game day at KMTC Grounds', 'Game day graphic with four players flexing, and fixtures against Equity and Daystar'],
   'cc-gameday2': ['Game day at JKUAT', 'Game day graphic in blue denim texture with three players and the day’s fixtures'],
@@ -55,6 +52,7 @@ const text: Record<MediaId, [title: string, alt: string]> = {
   'gs-joyride': ['Joyride', 'Running shoe poster in ice blue titled Joyride'],
   'gs-nike': ['New Collection', 'Running shoe poster in two greens titled New Collection'],
   'gs-spidey': ['Spiderman', 'Spiderman poster in red and black with a web backdrop'],
+  'cv-page': ['Curriculum vitae', 'Catherine Kamau’s CV, one page. The PDF download has the same text in selectable form'],
   'cert-inbound': ['HubSpot Academy, Inbound Marketing', 'HubSpot Academy Inbound Marketing certificate for Catherine Kamau'],
   'cert-content': ['HubSpot Academy, Content Marketing', 'HubSpot Academy Content Marketing certificate for Catherine Kamau'],
 }
@@ -68,7 +66,19 @@ export const media = (id: MediaId) => ({
   alt: text[id][1],
 })
 
-export const showcase: MediaId[] = [
-  'gs-empower', 'gs-cole', 'gs-joyride', 'gs-vogue', 'gs-iconic', 'gs-ikigai',
-  'gs-weeknd', 'gs-nike', 'gs-urban', 'gs-spidey', 'gs-headphones', 'gs-jermaine',
+/** The twelve showcase pieces, each with the design style it draws on. */
+export const styles: { id: MediaId; name: string; text: string }[] = [
+  { id: 'gs-empower', name: 'Flat illustration', text: 'Solid shapes and few colours, no realistic shading. The pattern in the headwrap carries the detail.' },
+  { id: 'gs-cole', name: 'Selective colour', text: 'A black and white image with one colour left in. Here the red goes to the name.' },
+  { id: 'gs-iconic', name: 'Ethereal', text: 'Soft, dreamlike and layered. Faded copies of the portrait drift behind the main figure.' },
+  { id: 'gs-vogue', name: 'Editorial', text: 'Borrowed from magazine covers: a large masthead, short cover lines and a figure that overlaps the type.' },
+  { id: 'gs-jermaine', name: 'Swiss-inspired', text: 'Swiss style is built on grids, plain sans-serif type and open space. The photos sit in offset blocks with the text lined up around them.' },
+  { id: 'gs-joyride', name: 'Layered type', text: 'Lettering used as scenery. The outlined words sit behind the shoe and give it depth.' },
+  { id: 'gs-ikigai', name: 'Japanese-inspired minimalism', text: 'Empty space, one natural motif and vertical calligraphy, with a single heavy word to hold the page.' },
+  { id: 'gs-weeknd', name: 'Glitch', text: 'Red, green and blue pulled out of line, like a faulty screen, over film grain and 1970s lettering.' },
+  { id: 'gs-nike', name: 'Colour blocking', text: 'Large flat areas of colour set side by side. Two greens split the page and match the shoe.' },
+  { id: 'gs-urban', name: 'Paper collage', text: 'Torn edges, creases and handwriting, as if the poster were cut and pasted by hand.' },
+  { id: 'gs-spidey', name: 'Cinematic', text: 'Film-poster lighting: deep shadow, one strong colour and a single figure in the centre.' },
+  { id: 'gs-headphones', name: 'Monochromatic', text: 'One colour in several shades. Everything from the background to the icons stays in rose and brown.' },
 ]
+export const showcase = styles.map((s) => s.id)

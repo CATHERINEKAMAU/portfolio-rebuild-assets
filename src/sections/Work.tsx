@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Arrow, Pills, Reveal, Title } from '../components/Bits'
 import { Img, Piece, PolaroidDeck } from '../components/Media'
 import { courtInstagram } from '../content/site'
+import { captions, palette, pillars, voice, weeks } from '../content/solform'
 import type { MediaId } from '../content/media'
 
 const brands: { id: string; name: string; tags: string; img: MediaId }[] = [
@@ -15,8 +17,8 @@ export function WorkIntro() {
     <section id="work" data-nav="work" className="work">
       <div className="wrap">
         <div className="split">
-          <Title sparkle>A few things I’ve worked on</Title>
-          <Reveal><p>A selection of projects I’ve been involved in, from managing social media and creating content to developing brand identities and designing graphics.</p></Reveal>
+          <Title>A few things I’ve worked on</Title>
+          <Reveal><p>Social media for a real estate company and a netball team, a fitness brand I invented, and a set of posters.</p></Reveal>
         </div>
         <ul className="brands">
           {brands.map((b, i) => (
@@ -28,7 +30,7 @@ export function WorkIntro() {
   )
 }
 
-const mv: MediaId[] = ['maestro-sale', 'maestro-valentines', 'maestro-madaraka', 'maestro-tip', 'maestro-checklist', 'maestro-article-1', 'maestro-article-2', 'maestro-article-3']
+const mv: MediaId[] = ['maestro-sale', 'maestro-valentines', 'maestro-madaraka', 'maestro-tip', 'maestro-checklist']
 export function Maestroville() {
   return (
     <section id="maestroville" data-nav="work" className="story mv">
@@ -37,13 +39,14 @@ export function Maestroville() {
           <Reveal className="mv-logo"><Img id="maestro-logo" sizes="170px" /></Reveal>
           <Title>Maestroville Estates</Title>
           <Reveal>
-            <p>A real estate brand. Its digital presence showcases properties, shares property information and connects with people interested in real estate.</p>
-            <p>I created content and graphics that balanced promotion with buyer education, from sale posts and seasonal creatives to a first-time buyer checklist and an article on property ownership in Kenya.</p>
+            <p>A Nairobi real estate company selling homes and land.</p>
+            <p>I made the sale posts and holiday graphics, and wrote for people buying for the first time: a checklist, daily tips and an article on owning property in Kenya.</p>
           </Reveal>
           <Pills items={['Social media content', 'Property graphics', 'Content strategy', 'Editorial writing']} />
         </div>
         <Reveal className="mv-art">
-          {mv.slice(0, 6).map((id) => <Piece key={id} id={id} set={mv} sizes="(max-width:800px) 45vw, 240px" />)}
+          {mv.map((id) => <Piece key={id} id={id} set={mv} sizes="(max-width:800px) 45vw, 240px" />)}
+          <a className="article-card" href="#article"><small>Article</small><b>Home is not just a place</b><span>Read it <Arrow /></span></a>
         </Reveal>
       </div>
     </section>
@@ -72,8 +75,8 @@ export function CourtCrystals() {
           <div className="story-text">
             <Title>The Court Crystals</Title>
             <Reveal>
-              <p className="lead">A little more than just the game.</p>
-              <p>A netball team and community. I’m a player and former captain, so I know the people behind the posts. I handle the team’s social media and design: match days, recruitment, player features and community updates.</p>
+              <p className="lead">My own team, on and off the court.</p>
+              <p>A netball team and community. I’m a player and former captain. I run the team’s social media and design its match-day, recruitment and holiday posts.</p>
               <p>The team finished as second runners-up in the 2025–2026 Vijana Netball League.</p>
             </Reveal>
             <Pills items={['Match-day graphics', 'Recruitment', 'Player features', 'Community']} />
@@ -99,28 +102,72 @@ export function CourtCrystals() {
   )
 }
 
-const sf: MediaId[] = ['sol-styleboard', 'sol-mens', 'sol-community', 'sol-unisex', 'sol-identity', 'sol-planner', 'sol-calendar', 'sol-palette', 'sol-showup', 'sol-checklist']
-const palette = [['Forest', '#1D9E75'], ['Sage', '#9FE1CB'], ['Sunrise', '#EF9F27'], ['Warm sand', '#FAC775'], ['Linen', '#F1EFE8'], ['Bark', '#2C2C2A']]
-const pillars: [string, number, string][] = [['Move with us', 30, '#1D9E75'], ['Real stories', 25, '#EF9F27'], ['Education', 20, '#9FE1CB'], ['Community', 15, '#FAC775'], ['Values', 10, '#F1EFE8']]
+const sf: MediaId[] = ['sol-styleboard', 'sol-identity', 'sol-palette', 'sol-mens', 'sol-community', 'sol-unisex', 'sol-showup', 'sol-checklist', 'sol-calendar', 'sol-planner']
+const Sol = ({ id, className, sizes = '(max-width:800px) 50vw, 360px' }: { id: MediaId; className?: string; sizes?: string }) => <Piece id={id} set={sf} className={className} sizes={sizes} />
+
+/** A row of buttons that swaps the panel below it. */
+function Switch({ label, names, at, set }: { label: string; names: string[]; at: number; set: (i: number) => void }) {
+  return <div className="switch" role="group" aria-label={label}>{names.map((n, i) => <button key={n} type="button" aria-pressed={i === at} onClick={() => set(i)}>{n}</button>)}</div>
+}
 
 export function Solform() {
+  const [week, setWeek] = useState(0)
+  const [cap, setCap] = useState(0)
   return (
     <section id="solform" data-nav="work" className="story sf">
       <div className="wrap">
         <div className="split">
-          <div><Title>Solform</Title><Reveal><p className="lead">From a name to a complete brand identity.</p></Reveal></div>
+          <div><Title>Solform</Title><Reveal><p className="lead">A fitness brand, built from the name up.</p></Reveal></div>
           <Reveal>
-            <p>A speculative fitness and wellness brand I built to explore how an identity comes together, from logo, colour and voice to posters, products and a 30-day content plan.</p>
-            <Pills items={['Brand identity', 'Content strategy', 'Captions', 'Mockups']} />
+            <p>Solform is a practice project, not a real client. I wrote my own brief for a wellness brand aimed at people tired of hustle-culture fitness, then did the whole job: name, logo, colours, voice, products and a month of content.</p>
           </Reveal>
         </div>
-        <Reveal className="bento">
-          {(['sol-styleboard', 'sol-mens', 'sol-community', 'sol-unisex', 'sol-calendar', 'sol-identity', 'sol-planner'] as const).map((id, i) => <Piece key={id} id={id} set={sf} className={`b${i}`} sizes="(max-width:800px) 60vw, 420px" />)}
-          <ul className="palette" aria-label="Colour palette">{palette.map(([n, c]) => <li key={n} style={{ background: c, color: n === 'Bark' ? '#fff' : '#2C2C2A' }}>{n}</li>)}</ul>
+
+        <Reveal className="sf-row sf-name">
+          <div><h3>The name</h3><p><b>Sol</b> is the sun: warmth, energy, a new day.</p><p><b>Form</b> is movement, discipline and shape.</p><p>The sunrise in the logo joins the two. The line under it reads “Move with purpose. Grow with people.”</p></div>
+          <Sol id="sol-styleboard" sizes="(max-width:800px) 90vw, 700px" />
         </Reveal>
-        <Reveal>
-          <p className="pillar-h">Five content pillars</p>
-          <ol className="pillars">{pillars.map(([n, p, c]) => <li key={n} style={{ flexGrow: p, background: c }}><b>{p}%</b>{n}</li>)}</ol>
+
+        <Reveal className="sf-row sf-look">
+          <Sol id="sol-identity" sizes="(max-width:800px) 90vw, 560px" />
+          <div>
+            <h3>Colour and type</h3>
+            <p>Greens for calm, sunrise orange for energy, and linen and bark so the page can rest. Montserrat does the reading work and a script carries the logo.</p>
+            <ul className="palette" aria-label="Colour palette">{palette.map((c) => <li key={c.name} style={{ background: c.hex, color: c.ink }}><b>{c.name}</b>{c.hex}</li>)}</ul>
+          </div>
+        </Reveal>
+
+        <Reveal className="sf-block">
+          <h3>On products and posts</h3>
+          <div className="sf-strip">{(['sol-mens', 'sol-community', 'sol-unisex', 'sol-showup', 'sol-palette'] as const).map((id) => <Sol key={id} id={id} />)}</div>
+        </Reveal>
+
+        <Reveal className="sf-block">
+          <h3>How it speaks</h3>
+          <ul className="voice">{voice.map(([n, t]) => <li key={n}><b>{n}</b>{t}</li>)}</ul>
+        </Reveal>
+
+        <Reveal className="sf-row sf-cap">
+          <div>
+            <Switch label="Sample captions" names={captions.map((c) => c.tab)} at={cap} set={setCap} />
+            <blockquote aria-live="polite">{captions[cap].lines.map((l) => <p key={l}>{l}</p>)}<footer>{captions[cap].where}</footer></blockquote>
+          </div>
+          <div className="manifesto"><h3>From the manifesto</h3><p>“We don’t believe your body is a problem to fix. We believe it’s a home to come back to.”</p></div>
+        </Reveal>
+
+        <Reveal className="sf-block">
+          <h3>What it posts, and how often</h3>
+          <ol className="pillars">{pillars.map((p) => <li key={p.name} style={{ flexGrow: p.pct, background: p.bg }}><b>{p.pct}%</b>{p.name}</li>)}</ol>
+          <p className="platforms"><span><b>Instagram</b> gets the tidy feed, longer captions, saves and polls.</span><span><b>TikTok</b> gets rougher video, quick hooks, duets and stitches.</span></p>
+        </Reveal>
+
+        <Reveal className="sf-row sf-plan">
+          <div>
+            <h3>The first month</h3>
+            <Switch label="Weeks" names={weeks.map((w, i) => `${i + 1}. ${w.name}`)} at={week} set={setWeek} />
+            <ol className="posts">{weeks[week].posts.map(([d, p, idea, f]) => <li key={d}><b>{d}</b><span>{idea}</span><small>{p}, {f}</small></li>)}</ol>
+          </div>
+          <div className="sf-docs"><Sol id="sol-calendar" /><Sol id="sol-planner" /></div>
         </Reveal>
       </div>
     </section>

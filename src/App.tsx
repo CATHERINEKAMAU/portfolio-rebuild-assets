@@ -2,7 +2,9 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { LightboxProvider } from './components/Media'
 import { Nav } from './components/Nav'
-import { About, Contact, Experience, Process } from './sections/Profile'
+import { Article } from './sections/Article'
+import { Contact } from './sections/Contact'
+import { About, Experience, Process } from './sections/Profile'
 import { Hero } from './sections/Hero'
 import { Showcase } from './sections/Showcase'
 import { CourtCrystals, Maestroville, Solform, WorkIntro } from './sections/Work'
@@ -24,6 +26,7 @@ export function App() {
           <Process /><About /><Experience />
         </main>
         <Contact />
+        <Article />
       </LightboxProvider>
     </MotionConfig>
   )

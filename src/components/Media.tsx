@@ -9,7 +9,7 @@ export function Img({ id, sizes = '300px', alt, eager }: { id: MediaId; sizes?: 
     alt={alt ?? m.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />
 }
 
-const Ctx = createContext<(ids: MediaId[], i: number) => void>(() => {})
+const Ctx = createContext<(ids: MediaId[], i: number, file?: string) => void>(() => {})
 export const useLightbox = () => useContext(Ctx)
 
 /** A small piece of work that opens larger. */
@@ -20,8 +20,8 @@ export function Piece({ id, set, sizes, className = '' }: { id: MediaId; set: Me
 
 export function LightboxProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const [state, setState] = useState<{ ids: MediaId[]; i: number } | null>(null)
-  const open = useCallback((ids: MediaId[], i: number) => setState({ ids, i: Math.max(0, i) }), [])
+  const [state, setState] = useState<{ ids: MediaId[]; i: number; file?: string } | null>(null)
+  const open = useCallback((ids: MediaId[], i: number, file?: string) => setState({ ids, i: Math.max(0, i), file }), [])
   const step = (n: number) => setState((s) => s && { ...s, i: (s.i + n + s.ids.length) % s.ids.length })
   const close = () => dialog.current?.close()
   useEffect(() => { if (state && !dialog.current!.open) { dialog.current!.showModal(); document.documentElement.style.overflow = 'hidden' } }, [state])
@@ -30,13 +30,14 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={open}>
       {children}
       <dialog ref={dialog} className="lightbox" aria-label="Larger view" onClose={() => { document.documentElement.style.overflow = ''; setState(null) }}
-        onClick={(e) => { if (!(e.target as Element).closest('button, img')) close() }}
+        onClick={(e) => { if (!(e.target as Element).closest('button, img, a')) close() }}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}>
         {m && <>
-          <img key={m.src} src={m.src} width={m.w} height={m.h} alt={m.alt} className={m.h / m.w > 2 ? 'tall' : ''} />
+          <img key={m.src} src={m.src} width={m.w} height={m.h} alt={m.alt} className={m.h / m.w > 2 ? 'tall' : state.ids[0] === 'cv-page' ? 'tall paper' : ''} />
           <div className="lightbox-bar">
-            <button type="button" className="round" onClick={() => step(-1)} aria-label="Previous"><Arrow back /></button>
-            <button type="button" className="round" onClick={() => step(1)} aria-label="Next"><Arrow /></button>
+            {state.file && <a className="btn" href={state.file} download>Download</a>}
+            {state.ids.length > 1 && <><button type="button" className="round" onClick={() => step(-1)} aria-label="Previous"><Arrow back /></button>
+            <button type="button" className="round" onClick={() => step(1)}  aria-label="Next"><Arrow /></button></>}
             <button type="button" className="btn" onClick={close}>Close</button>
           </div>
         </>}

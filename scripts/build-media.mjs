@@ -69,12 +69,16 @@ for (const [id, file] of Object.entries(sources)) {
   await img.clone().resize({ width: Math.min(640, width) }).webp({ quality: 84 }).toFile(`public/media/${id}-sm.webp`)
   manifest[id] = { w: width, h: height }
 }
-// Article pages are rendered once from the PDF with: pdftoppm -r 130 -png
-for (const n of [1, 2, 3]) {
-  const src = `public/media/maestro-article-${n}.webp`
-  const { width, height } = await sharp(src).metadata()
-  manifest[`maestro-article-${n}`] = { w: width, h: height }
+// The CV preview is rendered once from the PDF with: pdftoppm -r 170 -png -singlefile
+{
+  const { width, height } = await sharp('public/media/cv-page.webp').metadata()
+  manifest['cv-page'] = { w: width, h: height }
 }
+// Files visitors can download
+await mkdir('public/docs', { recursive: true })
+await copyFile('cv/Catherine_Kamau_CV_Digital_Marketing.pdf', 'public/docs/Catherine-Kamau-CV.pdf')
+await copyFile('certifications/HUBSPOT INBOUND MARKETING', 'public/docs/Catherine-Kamau-HubSpot-Inbound-Marketing.png')
+await copyFile('certifications/HUBSPOT_CONTENT_MARKETING.png', 'public/docs/Catherine-Kamau-HubSpot-Content-Marketing.png')
 await copyFile(C + 'WhatsApp Video 2026-12-24 at 13.22.08.mp4', 'public/media/cc-meet-the-team.mp4')
 await writeFile('src/content/media.json', JSON.stringify(manifest, null, 2) + '\n')
 console.log(Object.keys(manifest).length, 'images ready')

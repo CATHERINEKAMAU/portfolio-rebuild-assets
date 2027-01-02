@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { Pills, Reveal, Title } from '../components/Bits'
+import { Reveal, Title } from '../components/Bits'
 import { Img, useLightbox } from '../components/Media'
-import { media, showcase } from '../content/media'
+import { media, showcase, styles } from '../content/media'
 
 const n = showcase.length
 const STEP = 360 / 17 // degrees between pieces on the curve
@@ -85,17 +85,34 @@ function CurvedScreen() {
   )
 }
 
+function StyleGuide() {
+  const open = useLightbox()
+  return (
+    <div className="wrap">
+      <h3 className="guide-h">The styles, and what they mean</h3>
+      <ul className="guide">
+        {styles.map((s, i) => (
+          <li key={s.id}>
+            <button type="button" onClick={() => open(showcase, i)} aria-label={`See the ${s.name} piece`}><Img id={s.id} alt="" sizes="72px" /></button>
+            <div><h4>{s.name}</h4><p>{s.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function Showcase() {
   return (
     <section id="showcase" data-nav="work" className="show glow">
       <div className="wrap split">
-        <Title sparkle>Other things I’ve designed</Title>
+        <Title>Other things I’ve designed</Title>
         <Reveal>
-          <p>Posters, product ads and personal experiments. I like moving between styles and letting the subject decide the look.</p>
-          <Pills items={['Editorial covers', 'Photo collage', 'Product ads', 'Typographic posters', 'Illustration']} />
+          <p>Posters, product ads and personal experiments. The subject decides the style, so no two look alike.</p>
         </Reveal>
       </div>
       <CurvedScreen />
+      <StyleGuide />
     </section>
   )
 }

@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { Pills, Reveal, Sparkle, Title } from '../components/Bits'
-import { areas, certificates, contact, portrait, process, roles, tools } from '../content/site'
+import { useLightbox } from '../components/Media'
+import { Pills, Reveal, Title } from '../components/Bits'
+import { areas, certificates, cvFile, portrait, process, roles, tools } from '../content/site'
 
 export function Process() {
   return (
@@ -14,16 +14,17 @@ export function Process() {
 }
 
 export function About() {
+  const open = useLightbox()
   return (
     <section id="about" data-nav="about" className="about">
       <div className="wrap">
         <div className="hello">
           <Reveal className="hello-pic"><img src={portrait} alt="Catherine Kamau" width="298" height="359" loading="lazy" /></Reveal>
           <div>
-            <Title sparkle>A little about Catherine</Title>
+            <Title>A little about Catherine</Title>
             <Reveal>
-              <p>I’m a Business Information Technology graduate from JKUAT with an interest in digital marketing, social media and graphic design. I’ve worked across different business environments, on content, digital communication, documentation and creative work.</p>
-              <p>I enjoy the practical side of bringing ideas together: planning content, designing graphics and finding ways to communicate information clearly. Outside work, I’m interested in netball, art and writing.</p>
+              <p>I studied Business Information Technology at JKUAT and ended up where the technical and the creative meet: social media, marketing and design.</p>
+              <p>The part I like most is taking something complicated, like buying land, and making it easy to follow. Outside work I play netball, make art and write.</p>
             </Reveal>
           </div>
           <Reveal className="edu">
@@ -32,6 +33,7 @@ export function About() {
             <p>Second Class Honours, Upper Division</p>
             <p>Jomo Kenyatta University of Agriculture and Technology</p>
             <p>Graduated November 2024</p>
+            <div className="doc-links"><button type="button" onClick={() => open(['cv-page'], 0, cvFile)}>View CV</button><a href={cvFile} download>Download CV</a></div>
           </Reveal>
         </div>
         <div className="skills">
@@ -45,7 +47,14 @@ export function About() {
           </div>
           <div>
             <Title>Certificates</Title>
-            <ul className="certs">{certificates.map((c, i) => <li key={c}><Reveal delay={i * 0.06}><img src="./logos/hubspot.svg" alt="" width="30" height="30" loading="lazy" /><span><b>{c}</b>HubSpot Academy</span></Reveal></li>)}</ul>
+            <ul className="certs">{certificates.map((c, i) => (
+              <li key={c.name}><Reveal delay={i * 0.06}>
+                <img src="./logos/hubspot.svg" alt="" width="30" height="30" loading="lazy" />
+                <span><b>{c.name}</b>HubSpot Academy
+                  {c.id && <div className="doc-links"><button type="button" aria-label={`View ${c.name} certificate`} onClick={() => open([c.id!], 0, c.file)}>View</button><a href={c.file} download aria-label={`Download ${c.name} certificate`}>Download</a></div>}
+                </span>
+              </Reveal></li>
+            ))}</ul>
           </div>
         </div>
       </div>
@@ -72,28 +81,5 @@ export function Experience() {
         </div>
       </div>
     </section>
-  )
-}
-
-export function Contact() {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(contact.email); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* the address is visible as text */ }
-  }
-  return (
-    <footer id="contact" data-nav="contact" className="contact">
-      <div className="wrap">
-        <Sparkle />
-        <Title end="?">Have a project in mind</Title>
-        <Reveal><p>I’d be happy to connect, talk about creative work or explore opportunities to work together.</p></Reveal>
-        <dl>
-          <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a> <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button></dd></div>
-          <div><dt>LinkedIn</dt><dd><a href={contact.linkedin.url} target="_blank" rel="noreferrer">{contact.linkedin.label}</a></dd></div>
-          {contact.instagram && <div><dt>Instagram</dt><dd><a href={contact.instagram.url} target="_blank" rel="noreferrer">{contact.instagram.label}</a></dd></div>}
-          <div><dt>Location</dt><dd>{contact.location}</dd></div>
-        </dl>
-        <div className="sign"><b>Catherine Kamau</b><span>Social Media · Digital Marketing · Graphic Design</span><span>© 2027 Catherine Kamau. All rights reserved.</span></div>
-      </div>
-    </footer>
   )
 }

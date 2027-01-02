@@ -1,5 +1,7 @@
 /* Everything personal lives here. Facts come from the CV PDF and the brief. */
 
+import type { MediaId } from './media'
+
 export { default as portrait } from '../assets/portrait/portrait.webp'
 
 export const contact = {
@@ -9,6 +11,12 @@ export const contact = {
   instagram: null as { label: string; url: string } | null,
   location: 'Nairobi, Kenya',
 }
+
+/**
+ * Where the contact form posts, e.g. a Formspree address: 'https://formspree.io/f/abcdwxyz'.
+ * While this is null, the form opens the visitor's own email app with the message written out.
+ */
+export const formEndpoint: string | null = null
 
 /** The Court Crystals Instagram page. Set the full address and the phone in that story links to it. */
 export const courtInstagram: string | null = null
@@ -23,11 +31,11 @@ export const sections = [
 ]
 
 export const process = [
-  { word: 'Understand', text: 'I start by getting familiar with the brand, its audience and what needs to be communicated.' },
-  { word: 'Plan', text: 'I think through the content, messaging and format before moving into execution.' },
-  { word: 'Create', text: 'This is where the writing, design and content development come together.' },
-  { word: 'Refine', text: 'I review the work, make adjustments and ensure the final output is consistent with the intended direction.' },
-  { word: 'Keep learning', text: 'I pay attention to how content performs, what audiences respond to and where improvements can be made.' },
+  { word: 'Understand', text: 'I get to know the brand, who it talks to and what it needs to say.' },
+  { word: 'Plan', text: 'I work out the message, the format and the posting order before I open a design file.' },
+  { word: 'Create', text: 'I write the copy and design the graphics, usually side by side.' },
+  { word: 'Refine', text: 'I check the work against the plan, fix what is off and cut what isn’t needed.' },
+  { word: 'Keep learning', text: 'I look at how posts did and what people responded to, then use it in the next round.' },
 ]
 
 export const areas = [
@@ -82,4 +90,12 @@ export const roles = [
   },
 ]
 
-export const certificates = ['Digital Marketing', 'Content Marketing', 'Social Media Marketing', 'Inbound Marketing']
+export const cvFile = './docs/Catherine-Kamau-CV.pdf'
+
+/** All four are on the CV. Add `id` and `file` once the certificate image is in the repository. */
+export const certificates: { name: string; id?: MediaId; file?: string }[] = [
+  { name: 'Inbound Marketing', id: 'cert-inbound', file: './docs/Catherine-Kamau-HubSpot-Inbound-Marketing.png' },
+  { name: 'Content Marketing', id: 'cert-content', file: './docs/Catherine-Kamau-HubSpot-Content-Marketing.png' },
+  { name: 'Digital Marketing' },
+  { name: 'Social Media Marketing' },
+]

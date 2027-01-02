@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { Arrow } from '../components/Bits'
-import { portrait } from '../content/site'
+import { useLightbox } from '../components/Media'
+import { cvFile, portrait } from '../content/site'
 
 const rise = (delay: number) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.75, delay } })
 const bars = [3, 1, 2, 1, 4, 1, 1, 3, 2, 1, 1, 2, 4, 1, 2, 1, 3, 1, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 1, 3, 1, 2, 4, 1, 1, 2, 3, 1]
@@ -44,14 +45,16 @@ function IdCard() {
 }
 
 export function Hero() {
+  const open = useLightbox()
   return (
     <section id="home" data-nav="home" className="hero">
       <div className="wrap">
         <div className="hero-text">
           <motion.h1 {...rise(0.25)}>Let’s turn ideas into impact<i>.</i></motion.h1>
           <motion.p className="role" {...rise(0.4)}>Social Media Manager | Creative &amp; Marketing Strategist</motion.p>
-          <motion.p {...rise(0.5)}><b>I work with brands, ideas and design.</b> I’m Catherine Kamau. I work across social media, digital marketing and graphic design, creating content and visuals for brands, businesses and communities.</motion.p>
+          <motion.p {...rise(0.5)}>I’m Catherine Kamau. I plan, write and design social media. So far that has meant a real estate company, an insurance brokerage and a netball team.</motion.p>
           <motion.a className="btn" href="#work" {...rise(0.6)}>Explore my work <Arrow /></motion.a>
+          <motion.button type="button" className="btn line" onClick={() => open(['cv-page'], 0, cvFile)} {...rise(0.65)}>View my CV</motion.button>
         </div>
         <IdCard />
       </div>
