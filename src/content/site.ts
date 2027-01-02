@@ -1,12 +1,6 @@
 /* Everything personal lives here. Facts come from the CV PDF and the brief. */
 
-/** Drop portrait.jpg / .png / .webp into src/assets/portrait/ and it appears on the ID card and in About. */
-const found = Object.values(
-  import.meta.glob('../assets/portrait/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', {
-    eager: true, query: '?url', import: 'default',
-  }),
-) as string[]
-export const portrait: string | null = found[0] ?? null
+export { default as portrait } from '../assets/portrait/portrait.webp'
 
 export const contact = {
   email: 'catherine.kamau381@gmail.com',
@@ -15,6 +9,9 @@ export const contact = {
   instagram: null as { label: string; url: string } | null,
   location: 'Nairobi, Kenya',
 }
+
+/** The Court Crystals Instagram page. Set the full address and the phone in that story links to it. */
+export const courtInstagram: string | null = null
 
 export const sections = [
   { id: 'home', label: 'Home' },
@@ -62,7 +59,6 @@ export const roles = [
       'Wrote an editorial article on the Nairobi property market to support brand positioning.',
       'Produced a magazine-style property portfolio and website redesign requirements.',
     ],
-    link: { href: '#maestroville', label: 'See the case study' },
   },
   {
     org: 'Bluecover Insurance Brokers', kind: 'Insurance Brokerage', employer: 'Vision One Group',
@@ -74,7 +70,6 @@ export const roles = [
       'Prepared speaker notes for a digital transformation presentation.',
       'Drafted correspondence for the website implementation project.',
     ],
-    link: null,
   },
   {
     org: 'The Court Crystals', kind: 'Netball Club and Community, Nairobi', employer: null, dates: null,
@@ -84,6 +79,7 @@ export const roles = [
       'Managed the club’s social presence and built a consistent visual identity across its content.',
       'Handled audience enquiries and coordinated partners and vendors.',
     ],
-    link: { href: '#court-crystals', label: 'See the case study' },
   },
 ]
+
+export const certificates = ['Digital Marketing', 'Content Marketing', 'Social Media Marketing', 'Inbound Marketing']

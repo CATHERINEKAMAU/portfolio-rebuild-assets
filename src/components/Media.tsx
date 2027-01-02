@@ -1,122 +1,84 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { media, type MediaId } from '../content/media'
+import { Arrow } from './Bits'
 
-export function Img({ id, sizes = '(max-width: 800px) 90vw, 45vw', eager, className, alt }: {
-  id: MediaId; sizes?: string; eager?: boolean; className?: string; alt?: string
-}) {
+export function Img({ id, sizes = '300px', alt, eager }: { id: MediaId; sizes?: string; alt?: string; eager?: boolean }) {
   const m = media(id)
-  return (
-    <img className={className} src={m.src} srcSet={`${m.small} ${Math.min(640, m.w)}w, ${m.src} ${m.w}w`} sizes={sizes}
-      width={m.w} height={m.h} alt={alt ?? m.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />
-  )
+  return <img src={m.src} srcSet={`${m.small} ${Math.min(640, m.w)}w, ${m.src} ${m.w}w`} sizes={sizes} width={m.w} height={m.h}
+    alt={alt ?? m.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />
 }
 
-type Open = (ids: MediaId[], index: number) => void
-const Ctx = createContext<Open>(() => {})
+const Ctx = createContext<(ids: MediaId[], i: number) => void>(() => {})
 export const useLightbox = () => useContext(Ctx)
 
-/** A piece of work that opens in the larger view. `set` is what the arrows step through. */
-export function Piece({ id, set, sizes, className = '', style, caption, eager }: {
-  id: MediaId; set: MediaId[]; sizes?: string; className?: string; style?: CSSProperties; caption?: ReactNode; eager?: boolean
-}) {
+/** A small piece of work that opens larger. */
+export function Piece({ id, set, sizes, className = '' }: { id: MediaId; set: MediaId[]; sizes?: string; className?: string }) {
   const open = useLightbox()
-  const m = media(id)
-  return (
-    <figure className={`piece ${className}`} style={style}>
-      <button type="button" onClick={() => open(set, set.indexOf(id))} aria-label={`View larger: ${m.title}`}>
-        <Img id={id} sizes={sizes} eager={eager} />
-        <span className="piece-tag" aria-hidden="true">View larger</span>
-      </button>
-      {caption && <figcaption>{caption}</figcaption>}
-    </figure>
-  )
+  return <button type="button" className={`piece ${className}`} onClick={() => open(set, set.indexOf(id))} aria-label={`View larger: ${media(id).title}`}><Img id={id} sizes={sizes} /></button>
 }
 
 export function LightboxProvider({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [state, setState] = useState<{ ids: MediaId[]; i: number } | null>(null)
-  const open = useCallback<Open>((ids, i) => setState({ ids, i: Math.max(0, i) }), [])
-  const close = () => dialog.current?.close()
+  const open = useCallback((ids: MediaId[], i: number) => setState({ ids, i: Math.max(0, i) }), [])
   const step = (n: number) => setState((s) => s && { ...s, i: (s.i + n + s.ids.length) % s.ids.length })
-
-  useEffect(() => {
-    const d = dialog.current
-    if (state && d && !d.open) {
-      d.showModal()
-      document.documentElement.style.overflow = 'hidden'
-    }
-  }, [state])
-  useEffect(() => {
-    const leave = () => dialog.current?.close()
-    window.addEventListener('hashchange', leave)
-    return () => window.removeEventListener('hashchange', leave)
-  }, [])
-
+  const close = () => dialog.current?.close()
+  useEffect(() => { if (state && !dialog.current!.open) { dialog.current!.showModal(); document.documentElement.style.overflow = 'hidden' } }, [state])
   const m = state && media(state.ids[state.i])
   return (
     <Ctx.Provider value={open}>
       {children}
-      <dialog ref={dialog} className="lightbox" aria-label="Larger view"
-        onClose={() => { document.documentElement.style.overflow = ''; setState(null) }}
-        onClick={(e) => { if (!(e.target as Element).closest('button, img, p')) close() }}
+      <dialog ref={dialog} className="lightbox" aria-label="Larger view" onClose={() => { document.documentElement.style.overflow = ''; setState(null) }}
+        onClick={(e) => { if (!(e.target as Element).closest('button, img')) close() }}
         onKeyDown={(e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) }}>
-        {m && state && (
-          <>
-            <img key={m.src} src={m.src} width={m.w} height={m.h} alt={m.alt} className={m.h / m.w > 2 ? 'tall' : ''} />
-            <div className="lightbox-bar">
-              <p aria-live="polite"><strong>{m.title}</strong><span className="mono">{state.i + 1} / {state.ids.length}</span></p>
-              <span>
-                {state.ids.length > 1 && <>
-                  <button type="button" className="round" onClick={() => step(-1)} aria-label="Previous"><Arrow back /></button>
-                  <button type="button" className="round" onClick={() => step(1)} aria-label="Next"><Arrow /></button>
-                </>}
-                <button type="button" className="round close" onClick={close} aria-label="Close">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                </button>
-              </span>
-            </div>
-          </>
-        )}
+        {m && <>
+          <img key={m.src} src={m.src} width={m.w} height={m.h} alt={m.alt} className={m.h / m.w > 2 ? 'tall' : ''} />
+          <div className="lightbox-bar">
+            <button type="button" className="round" onClick={() => step(-1)} aria-label="Previous"><Arrow back /></button>
+            <button type="button" className="round" onClick={() => step(1)} aria-label="Next"><Arrow /></button>
+            <button type="button" className="btn" onClick={close}>Close</button>
+          </div>
+        </>}
       </dialog>
     </Ctx.Provider>
   )
 }
 
-export const Arrow = ({ back }: { back?: boolean }) => (
-  <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true" style={back ? { transform: 'scaleX(-1)' } : undefined}>
-    <path d="M4 12h15M13 6l6 6-6 6" />
-  </svg>
-)
-
-/** Swipeable post inside a phone. Native scrolling, so touch, trackpad and keyboard all work. */
-export function PhoneCarousel({ ids, label, className = '', style }: { ids: MediaId[]; label: string; className?: string; style?: CSSProperties }) {
-  const track = useRef<HTMLDivElement>(null)
-  const [i, setI] = useState(0)
-  const go = (n: number) => {
-    const t = track.current
-    if (t) t.scrollTo({ left: Math.max(0, Math.min(ids.length - 1, n)) * t.clientWidth, behavior: 'smooth' })
-  }
+/** A stack of polaroids that deals itself, in order. Pauses under the pointer; the button stops it. */
+export function PolaroidDeck({ ids, label, every = 2600 }: { ids: MediaId[]; label: string; every?: number }) {
+  const [at, setAt] = useState(0)
+  const still = useReducedMotion()
+  const [stopped, setStopped] = useState(false)
+  const [hover, setHover] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const [seen, setSeen] = useState(false)
+  const paused = stopped || hover || !seen || !!still
+  const n = ids.length
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 })
+    io.observe(box.current!)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (paused) return
+    const t = setInterval(() => setAt((a) => (a + 1) % n), every)
+    return () => clearInterval(t)
+  }, [paused, n, every])
   const first = media(ids[0])
   return (
-    <div className={`phone ${className}`} style={style} role="group" aria-roledescription="carousel" aria-label={label}>
-      <div className="phone-screen">
-        <div className="phone-head">
-          <img src="./media/cc-logo-sm.webp" alt="" width="30" height="30" loading="lazy" /><span>The Court Crystals</span>
-        </div>
-        <div className="phone-track" ref={track} tabIndex={0} aria-label={`${label}, slides`}
-          style={{ aspectRatio: `${first.w} / ${first.h}` }}
-          onScroll={(e) => setI(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1) }
-            if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1) }
-          }}>
-          {ids.map((id) => <Img key={id} id={id} sizes="340px" />)}
-        </div>
-        <div className="phone-foot">
-          <button type="button" className="round" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Previous slide"><Arrow back /></button>
-          <span className="dots" aria-hidden="true">{ids.map((id, n) => <i key={id} className={n === i ? 'on' : ''} />)}</span>
-          <button type="button" className="round" onClick={() => go(i + 1)} disabled={i === ids.length - 1} aria-label="Next slide"><Arrow /></button>
-        </div>
+    <div className="deck" ref={box} role="group" aria-roledescription="carousel" aria-label={label}>
+      <div className="deck-stack" style={{ aspectRatio: `${first.w} / ${first.h * 1.14}` }} onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)} onPointerLeave={() => setHover(false)}>
+        {ids.map((id, i) => {
+          const p = (i - at + n) % n
+          return <div key={id} className={`polaroid ${p === n - 1 ? 'gone' : `p${Math.min(p, 3)}`}`} aria-hidden={p !== 0} style={{ zIndex: p === n - 1 ? n + 1 : n - p }}>
+            <span style={{ aspectRatio: `${first.w} / ${first.h}` }}><Img id={id} sizes="280px" /></span></div>
+        })}
+      </div>
+      <div className="deck-bar">
+        <button type="button" onClick={() => setAt((at - 1 + n) % n)} aria-label="Previous slide"><Arrow back /></button>
+        {!still && <button type="button" onClick={() => setStopped(!stopped)}>{stopped ? 'Play' : 'Pause'}</button>}
+        <button type="button" onClick={() => setAt((at + 1) % n)} aria-label="Next slide"><Arrow /></button>
       </div>
     </div>
   )

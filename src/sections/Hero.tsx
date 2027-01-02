@@ -1,49 +1,60 @@
-import { motion } from 'framer-motion'
-import { HangingCard, Portrait } from '../components/IdCard'
-import { Arrow } from '../components/Media'
-import { Flower, Parallax, Ring, Scallop, Spiral } from '../components/Motifs'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
+import { Arrow } from '../components/Bits'
+import { portrait } from '../content/site'
 
-const up = { off: { y: '108%' }, on: { y: '0%' } }
-const Word = ({ children, i, className = '' }: { children: string; i: number; className?: string }) => (
-  <span className={`line ${className}`}>
-    <motion.span className="line-in" variants={up} initial="off" animate="on"
-      transition={{ duration: 0.9, delay: 0.45 + i * 0.1, ease: [0.2, 0.7, 0.2, 1] }}>{children}{' '}</motion.span>
-  </span>
-)
-const Fade = ({ children, delay, className }: { children: React.ReactNode; delay: number; className?: string }) => (
-  <motion.div className={className} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay }}>{children}</motion.div>
-)
+const rise = (delay: number) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.75, delay } })
+const bars = [3, 1, 2, 1, 4, 1, 1, 3, 2, 1, 1, 2, 4, 1, 2, 1, 3, 1, 1, 2, 1, 4, 2, 1, 3, 1, 2, 1, 1, 3, 1, 2, 4, 1, 1, 2, 3, 1]
+
+/** The ID card from the introduction poster, rebuilt so it can hang and swing. */
+function IdCard() {
+  const still = useReducedMotion()
+  const pull = useMotionValue(0)
+  const rotate = useSpring(pull, { stiffness: 46, damping: 5 })
+  let x = 0
+  return (
+    <motion.div className="hang" initial={still ? false : { y: '-110%' }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 44, damping: 11, delay: 0.15 }}>
+      <motion.div className="swing" style={{ rotate }} onPan={(_, i) => { if (!still) pull.set(Math.max(-20, Math.min(20, -i.offset.x / 10))) }} onPanEnd={() => pull.set(0)}>
+        <div className="idle">
+          <div className="strap" />
+          <svg className="clip" viewBox="0 0 90 130" aria-hidden="true">
+            <defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stopColor="#6c6a74" /><stop offset=".35" stopColor="#f5f4f7" /><stop offset=".6" stopColor="#a9a7b0" /><stop offset="1" stopColor="#55535d" /></linearGradient></defs>
+            <path d="M8 5h74v10a37 34 0 0 1-74 0z" fill="none" stroke="url(#steel)" strokeWidth="6" strokeLinejoin="round" />
+            <rect x="37" y="46" width="16" height="18" rx="4" fill="url(#steel)" />
+            <path d="M40 62l-9 38c-3 14 4 24 14 24s16-8 15-19L50 62" fill="none" stroke="url(#steel)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <div className="card">
+            <i className="slot" aria-hidden="true" />
+            <div className="card-main">
+              <img src={portrait} alt="Catherine Kamau, smiling, in glasses and a black jacket" width="298" height="359" draggable={false} />
+              <strong>Catherine Kamau</strong>
+              <p><b>Social Media Manager</b>Creative &amp; Marketing Strategist</p>
+              <svg className="barcode" viewBox="0 0 110 22" preserveAspectRatio="none" aria-hidden="true">{bars.map((w, i) => { const at = x; x += w * 0.95 + 1; return <rect key={i} x={at} width={w * 0.95} height="22" /> })}</svg>
+              <small>Create <i /> Strategise <i /> Grow</small>
+            </div>
+            <svg className="card-side" viewBox="0 0 50 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <path d="M0 0a80 80 0 0 0 50 72V6Q26 0 0 0z" fill="#F07855" /><path d="M0 160a80 80 0 0 1 50-74v60q-24 12-50 14z" fill="#702B46" />
+              <path d="M0 246a80 80 0 0 1 50-72v58z" fill="#E9A0B5" /><path d="M26 250l24-14v28z" fill="#34334F" /><path d="M0 254a80 80 0 0 1 50 36v44H0z" fill="#F07855" />
+              <path d="M0 342h38v138H0z" fill="#E9A0B5" /><path d="M43 342h7v138h-7z" fill="#702B46" />
+            </svg>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
 
 export function Hero() {
   return (
-    <section id="home" className="hero">
-      <Parallax by={-70} className="hero-ring"><Ring className="drift" color="var(--coral)" /></Parallax>
-      <Parallax by={90} className="hero-spiral"><Spiral color="var(--rose)" /></Parallax>
-      <Parallax by={-40} className="hero-flower"><Flower className="turn" color="var(--navy)" /></Parallax>
-
-      <h1 className="hero-title">
-        <span className="hero-l"><Word i={0}>I work</Word><Word i={1} className="to-right">with</Word><Word i={2} className="c-berry">brands,</Word></span>
-        <span className="hero-r"><Word i={3}>ideas</Word><Word i={4} className="c-coral to-right">and</Word><Word i={5}>design.</Word></span>
-      </h1>
-
-      <HangingCard onLoad className="hero-card">
-        <div className="badge-photo"><Portrait /></div>
-        <Flower className="badge-flower" color="var(--blush)" />
-        <div className="badge-name">
-          <strong>Catherine<br />Kamau</strong>
-          <span>Social Media Manager<br />Creative &amp; Marketing Strategist</span>
+    <section id="home" data-nav="home" className="hero">
+      <div className="wrap">
+        <div className="hero-text">
+          <motion.h1 {...rise(0.25)}>Let’s turn ideas into impact<i>.</i></motion.h1>
+          <motion.p className="role" {...rise(0.4)}>Social Media Manager | Creative &amp; Marketing Strategist</motion.p>
+          <motion.p {...rise(0.5)}><b>I work with brands, ideas and design.</b> I’m Catherine Kamau. I work across social media, digital marketing and graphic design, creating content and visuals for brands, businesses and communities.</motion.p>
+          <motion.a className="btn" href="#work" {...rise(0.6)}>Explore my work <Arrow /></motion.a>
         </div>
-      </HangingCard>
-
-      <Fade delay={1.05} className="hero-intro">
-        <p className="lead">I’m Catherine Kamau. I work across social media, digital marketing and graphic design, creating content and visuals for brands, businesses and communities.</p>
-      </Fade>
-      <Fade delay={1.2} className="hero-more">
-        <p>My experience ranges from managing social media and developing content to designing promotional materials and working on brand identities.</p>
-        <p>I enjoy the mix of planning, writing and design that goes into bringing a brand’s ideas to life.</p>
-        <a className="btn" href="#work">Explore my work <Arrow /></a>
-      </Fade>
-      <Scallop color="var(--ivory)" flip />
+        <IdCard />
+      </div>
     </section>
   )
 }

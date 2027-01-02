@@ -11,10 +11,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^6.0.2",
-    "@fontsource-variable/league-spartan": "^6.0.2",
-    "@fontsource/bebas-neue": "^6.0.2",
-    "@fontsource/space-mono": "^6.0.2",
+    "@fontsource-variable/urbanist": "^6.0.2",
+    "@fontsource/yeseva-one": "^6.0.2",
     "framer-motion": "^15.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
