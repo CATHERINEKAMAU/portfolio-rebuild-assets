@@ -63,22 +63,19 @@ export function About() {
 }
 
 export function Experience() {
+  const open = useLightbox()
   return (
     <section id="experience" data-nav="experience" className="exp glow">
       <div className="wrap">
-        <Title>Where I’ve worked</Title>
-        <div className="roles">
-          {roles.map((r, i) => (
-            <Reveal key={r.org} delay={i * 0.08}>
-              <article>
-                <header><h3>{r.org}</h3>{r.dates && <time>{r.dates}</time>}</header>
-                <p className="org">{[r.employer, r.kind].filter(Boolean).join(', ')}</p>
-                <p className="what">{r.role}</p>
-                <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </article>
-            </Reveal>
+        <div className="exp-top"><Title>Where I’ve worked</Title><button type="button" className="btn pale" onClick={() => open(['cv-page'], 0, cvFile)}>See the full CV</button></div>
+        <ol className="roles">
+          {roles.map((r) => (
+            <li key={r.org}><Reveal>
+              <div><h3>{r.org}</h3><p className="meta">{r.kind}</p>{r.dates && <time>{r.dates}</time>}</div>
+              <div><p className="line">{r.line}</p><Pills items={r.did} /></div>
+            </Reveal></li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

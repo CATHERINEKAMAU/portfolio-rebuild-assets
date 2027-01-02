@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Reveal, Title } from '../components/Bits'
+import { Title } from '../components/Bits'
 import { contact, formEndpoint } from '../content/site'
 
 const topics = ['Social media', 'Graphic design', 'Branding', 'Writing', 'A job', 'Something else']
-type Errors = { name?: string; email?: string; message?: string }
+type Errors = { name?: string; message?: string; email?: string }
 
 function ContactForm() {
   const form = useRef<HTMLFormElement>(null)
@@ -23,8 +23,8 @@ function ContactForm() {
     const v = read()
     const errs: Errors = {}
     if (!v.name) errs.name = 'Please add your name.'
-    if (!/^\S+@\S+\.\S+$/.test(v.email)) errs.email = 'Please add an email address I can reply to.'
     if (!v.message) errs.message = 'Please write a short message.'
+    if (!/^\S+@\S+\.\S+$/.test(v.email)) errs.email = 'Please add an email address I can reply to.'
     setErrors(errs)
     const first = Object.keys(errs)[0]
     if (first) { form.current!.querySelector<HTMLElement>(`[name=${first}]`)!.focus(); return }
@@ -51,14 +51,14 @@ function ContactForm() {
 
   return (
     <form ref={form} className="form" onSubmit={submit} noValidate>
-      <div><label className="field" htmlFor="f-name">Your name</label><input {...field('name')} autoComplete="name" />{err('name')}</div>
-      <div><label className="field" htmlFor="f-email">Your email</label><input {...field('email')} type="email" autoComplete="email" />{err('email')}</div>
-      <fieldset className="wide"><legend>What’s it about?</legend>
+      <div className="say"><label htmlFor="f-name">Hi Catherine, my name is</label><input {...field('name')} autoComplete="name" placeholder="your name" />{err('name')}</div>
+      <fieldset className="say"><legend>and I’d like to talk about</legend>
         <div className="chips">{topics.map((t, i) => <label key={t}><input type="radio" name="topic" value={t} defaultChecked={!i} /><span>{t}</span></label>)}</div>
       </fieldset>
-      <div className="wide"><label className="field" htmlFor="f-message">Your message</label><textarea {...field('message')} rows={5} />{err('message')}</div>
+      <div className="say"><label htmlFor="f-message">Here’s what I have in mind:</label><textarea {...field('message')} rows={3} placeholder="a sentence or two is plenty" />{err('message')}</div>
+      <div className="say"><label htmlFor="f-email">You can write back to me at</label><input {...field('email')} type="email" autoComplete="email" placeholder="you@email.com" />{err('email')}</div>
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <div className="wide form-end">
+      <div className="form-end">
         <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : formEndpoint ? 'Send message' : 'Write the email'}</button>
         <p role="status">
           {state === 'idle' && !formEndpoint && 'This opens your email app with the message filled in.'}
@@ -79,16 +79,18 @@ export function Contact() {
   return (
     <footer id="contact" data-nav="contact" className="contact">
       <div className="wrap">
-        <div className="contact-grid">
-          <div>
-            <Title end="?">Have a project in mind</Title>
-            <Reveal><p>Tell me what you’re working on, even if it’s only half an idea.</p></Reveal>
-            <dl>
-              <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a> <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button></dd></div>
-              <div><dt>LinkedIn</dt><dd><a href={contact.linkedin.url} target="_blank" rel="noreferrer">{contact.linkedin.label}</a></dd></div>
-              {contact.instagram && <div><dt>Instagram</dt><dd><a href={contact.instagram.url} target="_blank" rel="noreferrer">{contact.instagram.label}</a></dd></div>}
-              <div><dt>Location</dt><dd>{contact.location}</dd></div>
-            </dl>
+        <div className="contact-card">
+          <div className="contact-side glow">
+            <div>
+              <Title end="?">Have a project in mind</Title>
+              <p>Tell me what you’re working on, even if it’s only half an idea.</p>
+            </div>
+            <ul>
+              <li><a className="btn in-btn" href={contact.linkedin.url} target="_blank" rel="noreferrer"><img src="./logos/linkedin.svg" alt="" width="24" height="24" />Connect on LinkedIn</a></li>
+              {contact.instagram && <li><a href={contact.instagram.url} target="_blank" rel="noreferrer">{contact.instagram.label}</a></li>}
+              <li><a href={`mailto:${contact.email}`}>{contact.email}</a> <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button></li>
+              <li>{contact.location}</li>
+            </ul>
           </div>
           <ContactForm />
         </div>

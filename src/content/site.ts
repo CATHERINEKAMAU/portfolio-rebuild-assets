@@ -54,40 +54,17 @@ export const tools = [
     { name: 'Microsoft Excel', logo: 'microsoft-excel' }, { name: 'Google Sheets', logo: 'google-sheets' } ] },
 ]
 
-/* Wording follows the CV. The CV gives no dates for The Court Crystals, so none are shown. */
+/* Shortened from the CV, which carries the full list. It gives no dates for The Court Crystals, so none are shown. */
 export const roles = [
-  {
-    org: 'Maestroville Estates', kind: 'Real Estate, Nairobi', employer: 'Vision One Group',
-    dates: 'Mar 2025 – Nov 2026',
-    role: 'Social media, content strategy and creative communication',
-    points: [
-      'Produced a 30-day social media audit and content strategy for Instagram and Facebook.',
-      'Created property promotional graphics and video content in line with the brand identity.',
-      'Balanced promotion with buyer education through first-time buyer checklists and Tip of the Day posts.',
-      'Wrote an editorial article on the Nairobi property market to support brand positioning.',
-      'Produced a magazine-style property portfolio and website redesign requirements.',
-    ],
-  },
-  {
-    org: 'Bluecover Insurance Brokers', kind: 'Insurance Brokerage', employer: 'Vision One Group',
-    dates: 'Mar 2025 – Nov 2026',
-    role: 'Social media, digital communication and marketing support',
-    points: [
-      'Managed and created social media content to communicate the brokerage’s services consistently.',
-      'Produced a competitive digital strategy guide benchmarking against Minet Kenya.',
-      'Prepared speaker notes for a digital transformation presentation.',
-      'Drafted correspondence for the website implementation project.',
-    ],
-  },
-  {
-    org: 'The Court Crystals', kind: 'Netball Club and Community, Nairobi', employer: null, dates: null,
-    role: 'Social media management, graphic design and community communication',
-    points: [
-      'Designed match-day covers, game-day announcements and Women’s Day specials in Canva.',
-      'Managed the club’s social presence and built a consistent visual identity across its content.',
-      'Handled audience enquiries and coordinated partners and vendors.',
-    ],
-  },
+  { org: 'Maestroville Estates', dates: 'Mar 2025 – Nov 2026', kind: 'Real estate, Vision One Group',
+    line: 'Audited the social media, set the content strategy and made the posts.',
+    did: ['Social media audit', 'Content strategy', 'Property graphics', 'Article writing'] },
+  { org: 'Bluecover Insurance Brokers', dates: 'Mar 2025 – Nov 2026', kind: 'Insurance, Vision One Group',
+    line: 'Made the social content and wrote a digital strategy guide that compared the brokerage with a competitor.',
+    did: ['Social content', 'Strategy guide', 'Presentation notes', 'Website project'] },
+  { org: 'The Court Crystals', dates: null, kind: 'Netball club, Nairobi',
+    line: 'Run the club’s social media and design its posts.',
+    did: ['Match-day graphics', 'Club identity', 'Audience enquiries', 'Partners and vendors'] },
 ]
 
 export const cvFile = './docs/Catherine-Kamau-CV.pdf'

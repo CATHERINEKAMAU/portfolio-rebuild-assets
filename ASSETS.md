@@ -25,4 +25,4 @@ Not used: the Unstoppable player feature (left out on request), and `WhatsApp Im
 
 ## Tool logos
 
-Canva: Devicon. Illustrator, Figma, Google Analytics, Meta: gilbarbara/logos. Affinity, HubSpot: Simple Icons. Looker Studio, Google Sheets, Excel: homarr-labs/dashboard-icons. Trademarks belong to their owners.
+Canva: Devicon. Illustrator, Figma, Google Analytics, Meta, LinkedIn: gilbarbara/logos. Affinity, HubSpot: Simple Icons. Looker Studio, Google Sheets, Excel: homarr-labs/dashboard-icons. Trademarks belong to their owners.

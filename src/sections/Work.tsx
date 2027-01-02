@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Arrow, Pills, Reveal, Title } from '../components/Bits'
+import { Arrow, Reveal, Title } from '../components/Bits'
 import { Img, Piece, PolaroidDeck } from '../components/Media'
 import { courtInstagram } from '../content/site'
 import { captions, palette, pillars, voice, weeks } from '../content/solform'
 import type { MediaId } from '../content/media'
 
 const brands: { id: string; name: string; tags: string; img: MediaId }[] = [
-  { id: 'maestroville', name: 'Maestroville Estates', tags: 'Real estate, social media', img: 'maestro-madaraka' },
+  { id: 'maestroville', name: 'Maestroville Estates', tags: 'Real estate, social media', img: 'maestro-logo' },
   { id: 'court-crystals', name: 'The Court Crystals', tags: 'Sports, community', img: 'cc-logo' },
   { id: 'solform', name: 'Solform', tags: 'Brand identity', img: 'sol-unisex' },
   { id: 'showcase', name: 'Graphic Showcase', tags: 'Posters, campaigns', img: 'gs-empower' },
@@ -22,7 +22,7 @@ export function WorkIntro() {
         </div>
         <ul className="brands">
           {brands.map((b, i) => (
-            <li key={b.id}><Reveal delay={i * 0.06}><a href={`#${b.id}`}><Img id={b.img} alt="" sizes="72px" /><span><b>{b.name}</b>{b.tags}</span><Arrow /></a></Reveal></li>
+            <li key={b.id}><Reveal delay={i * 0.06}><a href={`#${b.id}`}><span className="thumb"><Img id={b.img} alt="" sizes="90px" /></span><span className="what"><b>{b.name}</b>{b.tags}</span><Arrow /></a></Reveal></li>
           ))}
         </ul>
       </div>
@@ -30,23 +30,36 @@ export function WorkIntro() {
   )
 }
 
-const mv: MediaId[] = ['maestro-sale', 'maestro-valentines', 'maestro-madaraka', 'maestro-tip', 'maestro-checklist']
+const mv: MediaId[] = ['maestro-tip', 'maestro-checklist', 'maestro-sale', 'maestro-valentines', 'maestro-madaraka']
+const Mv = ({ id }: { id: MediaId }) => <Piece id={id} set={mv} sizes="(max-width:800px) 45vw, 240px" />
+
 export function Maestroville() {
   return (
     <section id="maestroville" data-nav="work" className="story mv">
-      <div className="wrap mv-grid">
-        <div className="story-text">
-          <Reveal className="mv-logo"><Img id="maestro-logo" sizes="170px" /></Reveal>
-          <Title>Maestroville Estates</Title>
+      <div className="wrap">
+        <div className="mv-grid">
+          <div className="story-text">
+            <Reveal className="mv-logo"><Img id="maestro-logo" sizes="170px" /></Reveal>
+            <Title>Maestroville Estates</Title>
+            <Reveal>
+              <p className="lead">Selling land to people who are right to be careful.</p>
+              <p>Maestroville sells homes and land in Kenya. For most buyers it’s the biggest payment they will ever make, and they’ve heard the stories about bad title deeds. A feed of “for sale” posts doesn’t settle those nerves, so I planned one that teaches as well as sells.</p>
+            </Reveal>
+          </div>
           <Reveal>
-            <p>A Nairobi real estate company selling homes and land.</p>
-            <p>I made the sale posts and holiday graphics, and wrote for people buying for the first time: a checklist, daily tips and an article on owning property in Kenya.</p>
+            <ol className="steps">
+              <li><b>Look first</b>A 30-day social media audit covering Instagram and Facebook.</li>
+              <li><b>Set the balance</b>A content strategy that mixes promotion with buyer education.</li>
+              <li><b>Make it</b>Property graphics, video and writing that fit the company’s brand.</li>
+              <li><b>Take it further</b>A magazine-style property portfolio and a requirements document for the website redesign.</li>
+            </ol>
           </Reveal>
-          <Pills items={['Social media content', 'Property graphics', 'Content strategy', 'Editorial writing']} />
         </div>
-        <Reveal className="mv-art">
-          {mv.map((id) => <Piece key={id} id={id} set={mv} sizes="(max-width:800px) 45vw, 240px" />)}
-          <a className="article-card" href="#article"><small>Article</small><b>Home is not just a place</b><span>Read it <Arrow /></span></a>
+        <Reveal className="lanes">
+          <div className="lane l3"><h3>Teach</h3><p>Answer the questions buyers are shy to ask: titles, hidden costs, when to slow down. Useful whether or not they buy.</p>
+            <div><Mv id="maestro-tip" /><Mv id="maestro-checklist" /><a className="article-card" href="#article"><small>Article</small><b>Home is not just a place</b><span>Read it <Arrow /></span></a></div></div>
+          <div className="lane l1"><h3>Sell</h3><p>Price, features and a phone number, readable at a glance.</p><div><Mv id="maestro-sale" /></div></div>
+          <div className="lane l2"><h3>Join in</h3><p>Show up on the days people are already celebrating, with home as the link.</p><div><Mv id="maestro-valentines" /><Mv id="maestro-madaraka" /></div></div>
         </Reveal>
       </div>
     </section>
@@ -75,11 +88,10 @@ export function CourtCrystals() {
           <div className="story-text">
             <Title>The Court Crystals</Title>
             <Reveal>
-              <p className="lead">My own team, on and off the court.</p>
-              <p>A netball team and community. I’m a player and former captain. I run the team’s social media and design its match-day, recruitment and holiday posts.</p>
+              <p className="lead">I don’t just post about this team. I play for it.</p>
+              <p>The Court Crystals are a netball club in Nairobi, and I’m a player and former captain. That decides how I run the page: real players on the match-day posts, jokes netballers will get, and the same blues and crest so you can tell a post is ours.</p>
               <p>The team finished as second runners-up in the 2025–2026 Vijana Netball League.</p>
             </Reveal>
-            <Pills items={['Match-day graphics', 'Recruitment', 'Player features', 'Community']} />
           </div>
           <Reveal className="phones">
             <Phone id="cc-gameday" className="a" />
@@ -90,12 +102,15 @@ export function CourtCrystals() {
           </Reveal>
         </div>
         <div className="cc-decks">
-          <PolaroidDeck label="Put a finger down carousel, netball edition" ids={['cc-finger-0', 'cc-finger-1', 'cc-finger-2', 'cc-finger-3', 'cc-finger-4', 'cc-finger-5', 'cc-finger-6']} />
-          <PolaroidDeck label="Don’t swipe recruitment carousel" ids={['cc-swipe-1', 'cc-swipe-2', 'cc-swipe-3', 'cc-swipe-4', 'cc-swipe-5']} every={2200} />
-          <div className="cc-more">
-            <video controls preload="none" playsInline poster="./media/cc-video-poster.webp" width="848" height="478" aria-label="Meet the Court Crystals team video"><source src="./media/cc-meet-the-team.mp4" type="video/mp4" /></video>
-            <div className="quad">{(['cc-culture', 'cc-christmas', 'cc-santa', 'cc-seasons'] as const).map((id) => <Piece key={id} id={id} set={cc} sizes="200px" />)}</div>
-          </div>
+          <div><h3>Start a conversation</h3><p>A netball take on “put a finger down”. Each slide is a habit players will own up to, and the last one asks for their score in the comments.</p>
+            <PolaroidDeck label="Put a finger down carousel, netball edition" ids={['cc-finger-0', 'cc-finger-1', 'cc-finger-2', 'cc-finger-3', 'cc-finger-4', 'cc-finger-5', 'cc-finger-6']} /></div>
+          <div><h3>Find new players</h3><p>Tell people not to swipe and they will. Three slides of teasing, then the team photo, then the invitation to join.</p>
+            <PolaroidDeck label="Don’t swipe recruitment carousel" ids={['cc-swipe-1', 'cc-swipe-2', 'cc-swipe-3', 'cc-swipe-4', 'cc-swipe-5']} every={2200} /></div>
+          <div><h3>Keep the club close</h3><p>Between matches the page introduces the team, shares photos and marks the holidays, so it stays alive when the league stops.</p>
+            <div className="cc-more">
+              <video controls preload="none" playsInline poster="./media/cc-video-poster.webp" width="848" height="478" aria-label="Meet the Court Crystals team video"><source src="./media/cc-meet-the-team.mp4" type="video/mp4" /></video>
+              <div className="quad">{(['cc-culture', 'cc-christmas', 'cc-santa', 'cc-seasons'] as const).map((id) => <Piece key={id} id={id} set={cc} sizes="200px" />)}</div>
+            </div></div>
         </div>
       </div>
     </section>
