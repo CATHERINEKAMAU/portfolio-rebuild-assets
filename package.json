@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/urbanist": "^6.0.2",
+    "@fontsource/shrikhand": "^6.0.0",
     "@fontsource/yeseva-one": "^6.0.2",
     "framer-motion": "^15.1.0",
     "react": "^19.3.1",

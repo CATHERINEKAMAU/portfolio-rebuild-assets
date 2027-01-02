@@ -50,7 +50,7 @@ export function Hero() {
     <section id="home" data-nav="home" className="hero">
       <div className="wrap">
         <div className="hero-text">
-          <motion.h1 {...rise(0.25)}>Let’s turn ideas into impact<i>.</i></motion.h1>
+          <motion.h1 {...rise(0.25)}>Let’s turn ideas into <em>impact</em><i>.</i></motion.h1>
           <motion.p className="role" {...rise(0.4)}>Social Media Manager | Creative &amp; Marketing Strategist</motion.p>
           <motion.p className="hook" {...rise(0.5)}>Every great piece of content starts with an idea.</motion.p>
           <motion.p {...rise(0.55)}>I’m Catherine Kamau, a social media manager and designer in Nairobi. I bring those ideas to life through intentional design, creative storytelling and social media strategies that make people stop, look and engage.</motion.p>
